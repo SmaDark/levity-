@@ -33,7 +33,7 @@ window.loadLevityCatalog = async function () {
     const catalog = await window.loadLevityCatalog();
     const categories = (catalog.categories || []).filter(c => c.section === section && c.is_active !== false).sort((a,b) => Number(a.sort_order||0)-Number(b.sort_order||0));
     const categoryIds = new Set(categories.map(c => String(c.id)));
-    const visibleProducts = (catalog.products || []).filter(p => p.is_published && (!p.category_id || categoryIds.has(String(p.category_id))));
+   const visibleProducts = (catalog.products || []).filter(p => p.is_published === true && p.category_id && categoryIds.has(String(p.category_id)));
     if (categoryBar) {
       categoryBar.replaceChildren();
       categories.forEach(cat => {
