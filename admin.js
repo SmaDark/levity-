@@ -8,17 +8,22 @@ const INITIAL_CATALOG = {
   categories: [
     ['flowers-bouquets','flowers','Букеты'],
     ['flowers-compositions','flowers','Композиции'],
-    ['flowers-single-flowers','flowers','Отдельные цветы'],
-    ['flowers-bouquet-flowers','flowers','Цветы для букетов'],
-    ['flowers-wedding-bouquets','flowers','Свадебные букеты'],
+    ['flowers-pots','flowers','Горшочки'],
+    ['flowers-interior','flowers','Интерьерные'],
     ['flowers-custom-orders','flowers','Индивидуальные заказы'],
+
     ['jewelry-earrings','jewelry','Серьги'],
-    ['jewelry-rings','jewelry','Кольца'],
+    ['jewelry-necklaces','jewelry','Колье'],
     ['jewelry-bracelets','jewelry','Браслеты'],
-    ['jewelry-necklaces','jewelry','Колье и ожерелья'],
-    ['jewelry-sets','jewelry','Комплекты'],
-    ['jewelry-pendants','jewelry','Подвески']
-  ].map(([id,section,name],index)=>({id,section,name,sort_order:index+1,is_active:true})),
+    ['jewelry-rings','jewelry','Кольца'],
+    ['jewelry-sets','jewelry','Комплекты']
+  ].map(([id,section,name],index)=>({
+    id,
+    section,
+    name,
+    sort_order:index+1,
+    is_active:true
+  })),
   products: []
 };
 let cachedProducts = [];
@@ -76,11 +81,60 @@ $('product-photos').addEventListener('change',()=>{
 });
 async function loadCatalog(){
   $('admin-products').innerHTML='<p class="admin-muted">Загрузка…</p>';
+
   catalog=await api('/admin/catalog');
   catalog.categories=Array.isArray(catalog.categories)?catalog.categories:[];
   catalog.products=Array.isArray(catalog.products)?catalog.products:[];
-  cachedProducts=catalog.products.map(p=>({...p,categories:catalog.categories.find(c=>String(c.id)===String(p.category_id))||null}));
-  await loadCategories();renderProducts();message('migration-note','Каталог хранится в GitHub. Публичный сайт не обращается к Supabase.',true);
+
+  const desiredCategories=[
+    ['flowers-bouquets','flowers','Букеты'],
+    ['flowers-compositions','flowers','Композиции'],
+    ['flowers-pots','flowers','Горшочки'],
+    ['flowers-interior','flowers','Интерьерные'],
+    ['flowers-custom-orders','flowers','Индивидуальные заказы'],
+    ['jewelry-earrings','jewelry','Серьги'],
+    ['jewelry-necklaces','jewelry','Колье'],
+    ['jewelry-bracelets','jewelry','Браслеты'],
+    ['jewelry-rings','jewelry','Кольца'],
+    ['jewelry-sets','jewelry','Комплекты']
+  ];
+
+  const desiredIds=new Set(desiredCategories.map(c=>c[0]));
+
+  catalog.categories=catalog.categories.map(c=>({
+    ...c,
+    is_active:desiredIds.has(String(c.id))?true:false
+  }));
+
+  for(const [id,section,name] of desiredCategories){
+    const existing=catalog.categories.find(c=>String(c.id)===id);
+
+    if(existing){
+      existing.name=name;
+      existing.section=section;
+      existing.is_active=true;
+    }else{
+      catalog.categories.push({
+        id,section,name,
+        sort_order:desiredCategories.findIndex(c=>c[0]===id)+1,
+        is_active:true
+      });
+    }
+  }
+
+  await api('/admin/catalog',{
+    method:'PUT',
+    body:JSON.stringify(catalog)
+  });
+
+  cachedProducts=catalog.products.map(p=>({
+    ...p,
+    categories:catalog.categories.find(c=>String(c.id)===String(p.category_id))||null
+  }));
+
+  await loadCategories();
+  renderProducts();
+  message('migration-note','Категории обновлены. Товары и фотографии сохранены.',true);
 }
 async function loadCategories(){
   const section=$('product-section').value;
