@@ -86,3 +86,105 @@ window.loadLevityCatalog = async function () {
     if (status) status.textContent = 'Не удалось загрузить каталог. Попробуйте обновить страницу позже.';
   }
 })();
+// LEVITY: единые SVG-иконки для всех устройств
+(function () {
+  const icons = {
+    '↗': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+
+    '✳️': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.2 9.8 21.5 12l-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z" fill="currentColor"/></svg>'
+  };
+
+  const pattern = /(↗|✳️)/g;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .levity-svg-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: -0.12em;
+      width: 1em;
+      height: 1em;
+      line-height: 1;
+    }
+
+    .levity-svg-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+  `;
+  document.head.appendChild(style);
+
+  function replaceIcons(root) {
+    if (!root) return;
+
+    const walker = document.createTreeWalker(
+      root,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          if (!pattern.test(node.nodeValue)) {
+            pattern.lastIndex = 0;
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          pattern.lastIndex = 0;
+
+          const parent = node.parentElement;
+          if (!parent || parent.closest(
+            'script, style, svg, textarea, input, .levity-svg-icon'
+          )) {
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+
+    const nodes = [];
+    while (walker.nextNode()) {
+      nodes.push(walker.currentNode);
+    }
+
+    nodes.forEach(node => {
+      const fragment = document.createDocumentFragment();
+
+      node.nodeValue.split(pattern).forEach(part => {
+        if (icons[part]) {
+          const span = document.createElement('span');
+          span.className = 'levity-svg-icon';
+          span.innerHTML = icons[part];
+          fragment.appendChild(span);
+        } else if (part) {
+          fragment.appendChild(document.createTextNode(part));
+        }
+      });
+
+      node.parentNode.replaceChild(fragment, node);
+    });
+  }
+
+  replaceIcons(document.body);
+
+  const observer = new MutationObserver(records => {
+    records.forEach(record => {
+      record.addedNodes.forEach(node => {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          if (!['SCRIPT', 'STYLE', 'SVG'].includes(node.tagName)) {
+            replaceIcons(node);
+          }
+        } else if (node.nodeType === Node.TEXT_NODE) {
+          replaceIcons(node.parentNode);
+        }
+      });
+    });
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+})();
