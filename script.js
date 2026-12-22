@@ -91,10 +91,10 @@ window.loadLevityCatalog = async function () {
   const icons = {
     '↗': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 
-    '✳️': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.2 9.8 21.5 12l-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z" fill="currentColor"/></svg>'
+    '✳': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.2 9.8 21.5 12l-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z" fill="currentColor"/></svg>'
   };
 
-  const pattern = /(↗|✳️)/g;
+  const pattern = /(↗|✳️|✳)/g;
 
   const style = document.createElement('style');
   style.textContent = `
