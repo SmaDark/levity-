@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T15:57:45.969Z",
+  "updated_at": "2026-12-22T16:43:16.269Z",
   "categories": [
     {
       "id": "flowers-bouquets",
@@ -21,21 +21,21 @@
       "section": "flowers",
       "name": "Отдельные цветы",
       "sort_order": 3,
-      "is_active": true
+      "is_active": false
     },
     {
       "id": "flowers-bouquet-flowers",
       "section": "flowers",
       "name": "Цветы для букетов",
       "sort_order": 4,
-      "is_active": true
+      "is_active": false
     },
     {
       "id": "flowers-wedding-bouquets",
       "section": "flowers",
       "name": "Свадебные букеты",
       "sort_order": 5,
-      "is_active": true
+      "is_active": false
     },
     {
       "id": "flowers-custom-orders",
@@ -68,7 +68,7 @@
     {
       "id": "jewelry-necklaces",
       "section": "jewelry",
-      "name": "Колье и ожерелья",
+      "name": "Колье",
       "sort_order": 10,
       "is_active": true
     },
@@ -84,6 +84,20 @@
       "section": "jewelry",
       "name": "Подвески",
       "sort_order": 12,
+      "is_active": false
+    },
+    {
+      "id": "flowers-pots",
+      "section": "flowers",
+      "name": "Горшочки",
+      "sort_order": 3,
+      "is_active": true
+    },
+    {
+      "id": "flowers-interior",
+      "section": "flowers",
+      "name": "Интерьерные",
+      "sort_order": 4,
       "is_active": true
     }
   ],
