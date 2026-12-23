@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T21:29:32.254Z",
+  "updated_at": "2026-12-23T21:29:36.206Z",
   "categories": [
     {
       "id": "flowers-bouquets",
@@ -101,22 +101,5 @@
       "is_active": true
     }
   ],
-  "products": [
-    {
-      "id": "1797958279165",
-      "name": "тестовые серьги",
-      "price": 2000,
-      "category_id": "jewelry-earrings",
-      "description": "тест серьги",
-      "materials": "фанера,дсп",
-      "size": "2 метра",
-      "photos": [
-        "https://raw.githubusercontent.com/smadark/levity-/main/images/products/1b14a428-b3e4-48b6-93f0-50cfe4f84280.webp"
-      ],
-      "is_published": true,
-      "sort_order": 1,
-      "created_at": "2026-12-22T16:51:19.165Z",
-      "updated_at": "2026-12-22T16:51:19.165Z"
-    }
-  ]
+  "products": []
 }
