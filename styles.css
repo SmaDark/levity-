@@ -25,3 +25,6 @@
 .product-specs dt{color:var(--muted)}
 .product-specs dd{margin:0;color:var(--ink)}
 @media(max-width:760px){.product-detail{grid-template-columns:1fr;gap:30px}.product-main-image{height:min(105vw,440px)}.product-info h1{font-size:42px}.product-specs{grid-template-columns:95px 1fr}}
+
+/* SEO-текст категорий */
+.seo-copy{max-width:760px;margin:0 0 42px;padding:24px 28px;background:#f2ece4;border-left:2px solid #b79b78}.seo-copy h2{margin:0 0 12px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(23px,3vw,30px);font-weight:400;line-height:1.25;color:var(--ink)}.seo-copy p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.9}.seo-copy p:last-child{margin-bottom:0}@media(max-width:760px){.seo-copy{padding:20px;margin-bottom:32px}}
