@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T18:19:26.652Z",
+  "updated_at": "2026-12-23T18:19:31.662Z",
   "categories": [
     {
       "id": "flowers-bouquets",
@@ -133,22 +133,6 @@
       "sort_order": 1,
       "created_at": "2026-12-22T16:51:19.165Z",
       "updated_at": "2026-12-22T16:51:19.165Z"
-    },
-    {
-      "id": "1798049944990",
-      "name": "Тестовый букет",
-      "price": 600,
-      "category_id": "flowers-pots",
-      "description": "hjhhjhjh",
-      "materials": "hjhjh",
-      "size": "hjhjhhjhj",
-      "photos": [
-        "https://raw.githubusercontent.com/smadark/levity-/main/images/products/862c9f89-adbb-4c5b-843a-d01c720c4786.jpg"
-      ],
-      "is_published": true,
-      "sort_order": 2,
-      "created_at": "2026-12-23T18:19:04.990Z",
-      "updated_at": "2026-12-23T18:19:04.990Z"
     }
   ]
 }
