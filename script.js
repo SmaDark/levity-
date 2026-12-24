@@ -66,7 +66,13 @@ window.loadLevityCatalog = async function () {
         const card = document.createElement('article'); card.className = 'live-product-card';
         const imgWrap = document.createElement('div'); imgWrap.className = 'live-product-image';
         if (product.photos && product.photos[0]) {
-          const img = document.createElement('img'); img.src = product.photos[0]; img.alt = product.name; img.loading = 'lazy'; imgWrap.appendChild(img);
+          const img = document.createElement('img'); img.src = product.photos[0]; img.alt = product.name; img.loading = 'lazy';
+          img.addEventListener('error', () => {
+            const placeholder = document.createElement('span');
+            placeholder.textContent = section === 'flowers' ? 'FLOWERS' : 'JEWELRY';
+            img.replaceWith(placeholder);
+          }, { once: true });
+          imgWrap.appendChild(img);
         } else {
           const placeholder = document.createElement('span'); placeholder.textContent = section === 'flowers' ? 'FLOWERS' : 'JEWELRY'; imgWrap.appendChild(placeholder);
         }
