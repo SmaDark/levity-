@@ -39,7 +39,7 @@
     const section = sectionHint;
     const sectionName = section === 'jewelry' ? 'JEWELRY' : 'FLOWERS';
     const productName = product.name || 'Изделие LEVITY';
-    const plainDescription = String(product.description || '').replace(/\\s+/g, ' ').trim();
+    const plainDescription = String(product.description || '').replace(/\s+/g, ' ').trim();
     const metaDescription = (plainDescription
       ? `${productName}. ${plainDescription} Индивидуальный заказ в LEVITY, Хабаровск.`
       : `Авторское изделие «${productName}» ручной работы от LEVITY. Подробности и индивидуальный заказ в Хабаровске.`
@@ -64,7 +64,7 @@
     const description = document.getElementById('product-description');
     description.textContent = product.description || ''; description.hidden = !product.description;
     addSpec('Материалы', product.materials); addSpec('Размер', product.size);
-    const photos = Array.isArray(product.photos) ? product.photos.filter(url => typeof url === 'string' && /^https:\\/\\//i.test(url)) : [];
+    const photos = Array.isArray(product.photos) ? product.photos.filter(url => typeof url === 'string' && url.startsWith('https://')) : [];
     const main = document.getElementById('product-main-image'); const thumbs = document.getElementById('product-thumbnails');
     if (photos.length) {
       const mainImg = document.createElement('img'); mainImg.src = photos[0]; mainImg.alt = productName; mainImg.loading = 'eager';
