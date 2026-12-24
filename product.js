@@ -31,11 +31,20 @@
     const photos = Array.isArray(product.photos) ? product.photos.filter(url => typeof url === 'string' && /^https:\/\//i.test(url)) : [];
     const main = document.getElementById('product-main-image'); const thumbs = document.getElementById('product-thumbnails');
     if (photos.length) {
-      const mainImg = document.createElement('img'); mainImg.src = photos[0]; mainImg.alt = product.name || 'Изделие LEVITY'; mainImg.loading = 'eager'; main.appendChild(mainImg);
+      const mainImg = document.createElement('img'); mainImg.src = photos[0]; mainImg.alt = product.name || 'Изделие LEVITY'; mainImg.loading = 'eager';
+      mainImg.addEventListener('error', () => {
+        const placeholder = document.createElement('span');
+        placeholder.textContent = sectionName;
+        main.replaceChildren(placeholder);
+        main.classList.add('is-placeholder');
+      }, { once: true });
+      main.appendChild(mainImg);
       photos.forEach((url, index) => {
         const button = document.createElement('button'); button.type = 'button'; button.className = 'product-thumb' + (index === 0 ? ' active' : '');
         button.setAttribute('aria-label', `Показать фотографию ${index + 1}`);
-        const image = document.createElement('img'); image.src = url; image.alt = ''; image.loading = 'lazy'; button.appendChild(image);
+        const image = document.createElement('img'); image.src = url; image.alt = ''; image.loading = 'lazy';
+        image.addEventListener('error', () => { button.hidden = true; }, { once: true });
+        button.appendChild(image);
         button.addEventListener('click', () => { mainImg.src = url; thumbs.querySelectorAll('button').forEach(item => item.classList.remove('active')); button.classList.add('active'); });
         thumbs.appendChild(button);
       });
